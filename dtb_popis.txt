@@ -1,0 +1,31 @@
+# Table ads
+id - primary key
+ad_id - id inzerátu na hudebnibazar, které je součástí url adresy 
+type - Prodám/Koupím/Ostatní
+category - kategorie nástroje (kytary, baskytary)
+subcat - podkategorie (Elektrické baskytary, Elektroakustiky, ...)
+title - název inzerátu
+desc - slovní popis
+price - cena 
+price_eur - cena v EUR
+party - kupující, prodávající
+location - misto prodeje
+url - html odkaz na nabídku
+insert_dt - datum vložení inzerátu
+bus_dt - datum scrapingu
+
+
+Ad features in the html for 1 category (https://hudebnibazar.cz/kytary/110000/):
+ad_id - <a href="/blond-exp-1-black-edition/ID710513/">; it's in format "ID710513",
+type - <div class="label label-nabidka"> - PRODÁM or KOUPÍM,
+category - kytary/baskytary - ,
+subcat - Elektrické kytary, Akustické kytary, etc., probably not 
+title - <div class="InzeratNadpis">,
+desc - <div class="InzeratText">,
+url - <a href="/blond-exp-1-black-edition/ID710513/">, direct url to instument ad details
+price - <div class="InzeratCena">,
+price_eur - <span class="InzeratCenaEUR">~ 411,00 €,
+party - <div>Marek.Krejza - Praha-východ</div> - no class div; the first part before hyphen,
+location - <div>Marek.Krejza - Praha-východ</div> - div without other specification,the second part behind hyphen
+insert_dt - <div class="InzeratZarazeno">,
+bus_dt DATETIME - parse <div class="InzeratZarazeno">
